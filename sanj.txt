@@ -1,0 +1,44 @@
+-- =====================================
+-- DATABASE CREATION
+-- =====================================
+CREATE DATABASE StudentDB;
+USE StudentDB;
+
+-- =====================================
+-- TABLE CREATION
+-- =====================================
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    dob DATE,
+    department VARCHAR(50),
+    admission_year INT
+);
+
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_name VARCHAR(100),
+    credits INT
+);
+
+CREATE TABLE Enrollments (
+    enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT,
+    course_id INT,
+    semester INT,
+    marks INT,
+    FOREIGN KEY (student_id) REFERENCES Students(student_id),
+    FOREIGN KEY (course_id) REFERENCES Courses(course_id)
+);
+
+-- =====================================
+-- INSERT DATA
+-- =====================================
+
+INSERT INTO Students (name, email, phone, dob, department, admission_year) VALUES
+('Amit Sharma', 'amit@gmail.com', '9876543210', '2002-05-14', 'CSE', 2020),
+('Neha Verma', 'neha@gmail.com', '9876501234', '2001-08-20', 'ECE', 2019),
+('Rahul Si
